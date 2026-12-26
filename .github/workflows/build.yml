@@ -12,18 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.6.0
-      - run: unzip -o madenmodu-kaynak.zip || unzip -o "*.zip"
-      - name: Tarifleri duzelt
-        working-directory: madenmodu
-        run: |
-          R=src/main/resources/data/madenmodu/recipe
-          sed -i 's/"experience": 1.0$/"experience": 1.0, "cookingtime": 200/' $R/*_from_smelting_*.json
-          sed -i 's/"experience": 1.0$/"experience": 1.0, "cookingtime": 100/' $R/*_from_blasting_*.json
-          sed -i 's/1\.0\.0/1.0.1/' build.gradle src/main/resources/fabric.mod.json
-          test $(grep -l cookingtime $R/*.json | wc -l) -eq 12
+      - run: unzip -o madenmodu-v2.zip
       - run: gradle build
         working-directory: madenmodu
       - uses: actions/upload-artifact@v4
         with:
-          name: mod-1.0.1
+          name: mod-1.1.0
           path: madenmodu/build/libs/*.jar
