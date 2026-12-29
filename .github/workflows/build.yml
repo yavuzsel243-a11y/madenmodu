@@ -8,14 +8,14 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.6.0
-      - run: unzip -o madenmodu-v24.zip
+          gradle-version: 8.8
+      - run: unzip -o madenmodu-1201-v1.zip
       - run: gradle build
-        working-directory: madenmodu
+        working-directory: madenmodu1201
       - uses: actions/upload-artifact@v4
         with:
-          name: mod-2.3.4
-          path: madenmodu/build/libs/*.jar
+          name: mod-1.20.1
+          path: madenmodu1201/build/libs/*.jar
